@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كافيه عمي عبده - 3M Abdo Cafe & Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4a373;
+            --primary-dark: #b07d48;
+            --secondary: #faedcd;
+            --dark: #283618;
+            --darker: #111810;
+            --light: #fefae0;
+            --accent: #bc6c25;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #d4a373;
+            --primary-dark: #bc6c25;
+            --secondary: #283618;
+            --dark: #fefae0;
+            --darker: #fefae0;
+            --light: #1a2412;
+            --accent: #dda15e;
+            --text-color: #f1f5f9;
+            --card-bg: #1e291b;
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #d4a373;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .btn-control {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-control:hover {
+            background: var(--primary);
+            color: var(--darker);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .search-filter-container {
+            max-width: 1200px;
+            margin: -25px auto 2rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            background: var(--card-bg);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid rgba(212, 163, 115, 0.2);
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(212, 163, 115, 0.25);
+        }
+
+        .search-box i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .categories-nav {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            color: var(--text-color);
+            padding: 0.7rem 1.4rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 163, 115, 0.3);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 2.5rem 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--darker);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        [data-theme="dark"] .section-title {
+            color: var(--light);
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .item-code {
+            background: var(--secondary);
+            color: var(--darker);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            background: rgba(212, 163, 115, 0.08);
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            border-right: 3px solid var(--primary);
+        }
+
+        [data-theme="dark"] .item-desc {
+            color: #aaa;
+            background: rgba(212, 163, 115, 0.12);
+        }
+
+        .options-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .options-box label {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .options-box select, .options-box input {
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 163, 115, 0.4);
+            background: rgba(212, 163, 115, 0.05);
+            color: var(--text-color);
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] .item-footer {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: flex;
+            align-items: baseline;
+            gap: 0.2rem;
+        }
+
+        .item-price span {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-order {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-order:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .cart-float {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--darker);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid var(--primary);
+        }
+
+        .cart-float.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: var(--darker);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .btn-checkout {
+            background: var(--primary);
+            color: var(--darker);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-checkout:hover {
+            background: #fff;
+            color: var(--darker);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 500px;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(0,0,0,0.08);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items-list {
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 1.2rem;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+        }
+
+        .checkout-form {
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .checkout-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 2px solid rgba(212, 163, 115, 0.3);
+            background: rgba(212, 163, 115, 0.05);
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .checkout-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(212, 163, 115, 0.2);
+        }
+
+        .btn-confirm-order {
+            width: 100%;
+            background: var(--primary);
+            color: var(--darker);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .btn-confirm-order:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--darker);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        footer span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -20px); }
+            15% { opacity: 1; transform: translate(-50%, 0); }
+            85% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -20px); }
+        }
+
+        @media(max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <!-- Firebase (Realtime Database) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script>
+        // الصق إعدادات مشروعك هنا (من Firebase Console > Project settings > Your apps)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDK-L5gz3SAfbYJCyjVPXn1abmUucz22ow",
+            authDomain: "amm-abdo-cafe.firebaseapp.com",
+            databaseURL: "https://amm-abdo-cafe-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "amm-abdo-cafe",
+            appId: "1:308168868865:web:bce651564c024550d9ac00"
+        };
+        const firebaseReady = !firebaseConfig.apiKey.startsWith("PASTE");
+        if (firebaseReady) firebase.initializeApp(firebaseConfig);
+        const db = firebaseReady ? firebase.database() : null;
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+            <h1>كافيه عمي عبده</h1>
+            <p>3M Abdo Cafe & Juices - استمتع بألذ المشروبات والوجبات</p>
+            
+            <div class="top-controls">
+                <button class="btn-control" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i> وضع الليل
+                </button>
+                <button class="btn-control" onclick="openCartModal()">
+                    <i class="fa-solid fa-cart-shopping"></i> السلة (<span id="headerCartCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-filter-container">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن مشروبك او وجبتك المفضلة...">
+        </div>
+    </div>
+
+    <div class="categories-nav" id="categoriesNav">
+        <button class="cat-btn active" data-cat="all"><i class="fa-solid fa-th-large"></i> الكل</button>
+        <button class="cat-btn" data-cat="قهوة"><i class="fa-solid fa-mug-saucer"></i> قهوة</button>
+        <button class="cat-btn" data-cat="شاي"><i class="fa-solid fa-leaf"></i> شاي وأعشاب</button>
+        <button class="cat-btn" data-cat="إسبرسو"><i class="fa-solid fa-coffee"></i> إسبرسو</button>
+        <button class="cat-btn" data-cat="مشروبات ساخنة"><i class="fa-solid fa-mug-hot"></i> مشروبات ساخنة</button>
+        <button class="cat-btn" data-cat="أيس كوفي"><i class="fa-solid fa-glass-water"></i> أيس كوفي</button>
+        <button class="cat-btn" data-cat="كوفي فرابية"><i class="fa-solid fa-blender"></i> فرابية</button>
+        <button class="cat-btn" data-cat="ميلك شيك"><i class="fa-solid fa-ice-cream"></i> ميلك شيك</button>
+        <button class="cat-btn" data-cat="عصير فريش"><i class="fa-solid fa-lemon"></i> عصير فريش</button>
+        <button class="cat-btn" data-cat="موكتيل"><i class="fa-solid fa-wine-glass"></i> موكتيل</button>
+        <button class="cat-btn" data-cat="كوكتيت"><i class="fa-solid fa-glass-water-droplet"></i> كوكتيل</button>
+        <button class="cat-btn" data-cat="موخيتو"><i class="fa-solid fa-martini-glass-citrus"></i> موخيتو</button>
+        <button class="cat-btn" data-cat="زبادو"><i class="fa-solid fa-jar"></i> زبادو</button>
+        <button class="cat-btn" data-cat="سموزي"><i class="fa-solid fa-stroopwafel"></i> سموزي</button>
+        <button class="cat-btn" data-cat="سوفت درينك"><i class="fa-solid fa-bottle-water"></i> سوفت درينك</button>
+        <button class="cat-btn" data-cat="ديزرت"><i class="fa-solid fa-cake-candles"></i> ديزرت وحلويات</button>
+        <button class="cat-btn" data-cat="سندوتش"><i class="fa-solid fa-burger"></i> سندوتشات وباستا</button>
+    </div>
+
+    <main class="main-container" id="menuContainer">
+        <!-- Menu items will be rendered dynamically via JavaScript -->
+    </main>
+
+    <!-- Floating Cart Bar -->
+    <div class="cart-float" id="cartFloat">
+        <div class="cart-info">
+            <div class="cart-count" id="floatCartCount">0</div>
+            <div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">إجمالي السلة</div>
+                <div id="floatCartTotal" style="font-weight: 900; font-size: 1.1rem; color: var(--primary);">0 جـ</div>
+            </div>
+        </div>
+        <button class="btn-checkout" onclick="openCartModal()">
+            <i class="fa-solid fa-receipt"></i> إتمام الطلب
+        </button>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-receipt" style="color: var(--primary);"></i> تفاصيل طلبك</h3>
+                <button class="close-modal" onclick="closeCartModal()">&times;</button>
+            </div>
+            <div class="cart-items-list" id="cartItemsList">
+                <!-- Cart items list -->
+            </div>
+            <div class="cart-total">
+                <span>المجموع الكلي:</span>
+                <span id="modalTotal">0 جـ</span>
+            </div>
+            <div class="checkout-form">
+                <input type="text" id="customerName" class="checkout-input" placeholder="اسمك الكريم (اختياري)">
+                <input type="text" id="customerAddress" class="checkout-input" placeholder="رقم الطاولة أو العنوان (مطلوب)" required>
+            </div>
+            <button class="btn-confirm-order" onclick="submitOrderToWaiter()">
+                <i class="fa-solid fa-paper-plane"></i> إرسال الطلب إلى الكافيه
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span>كافيه عمي عبده (3M Abdo Cafe)</span>. جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">صُمم خصيصاً لعملائنا الأعزاء 🌟</p>
+    </footer>
+
+    <script>
+        const menuData = [
+            // قهوة
+            { cat: "قهوة", name: "قهوة تركي", code: "01", price: 30, desc: "بن أصفر/مظبوط/حلوة", hasSugar: true },
+            { cat: "قهوة", name: "قهوة تركي دبل", code: "02", price: 40, desc: "مضاعفة القوة والنكهة", hasSugar: true },
+            { cat: "قهوة", name: "قهوة محوج فاتح", code: "03", price: 35, desc: "توليفة مميزة بالبهارات العطرية", hasSugar: true },
+            { cat: "قهوة", name: "قهوة محوج غامق", code: "04", price: 35, desc: "محوجة على أصولها", hasSugar: true },
+            { cat: "قهوة", name: "قهوة محوج دبل", code: "05", price: 45, desc: "محوج دبل مركزة", hasSugar: true },
+            { cat: "قهوة", name: "قهوة فرنساوي", code: "06", price: 45, desc: "بالحليب الكريمي الغني", hasSugar: true },
+            { cat: "قهوة", name: "قهوة بندق", code: "07", price: 50, desc: "نكهة البندق الطبيعية الرائعة", hasSugar: true },
+            { cat: "قهوة", name: "كوفي ميكس", code: "08", price: 25, desc: "مزيج سريع ولذيذ", hasSugar: false },
+            { cat: "قهوة", name: "كوفي ميكس حليب", code: "09", price: 35, desc: "مضاف إليها الحليب الطازج", hasSugar: false },
+
+            // شاي وأعشاب
+            { cat: "شاي", name: "شاي خرز", code: "01", price: 15, desc: "شاي بلدي أصلي", hasSugar: true },
+            { cat: "شاي", name: "شاي فتل", code: "02", price: 20, desc: "باكيت خفيف ومنعش", hasSugar: true },
+            { cat: "شاي", name: "شاي نكهات", code: "03", price: 25, desc: "نكهات فواكه متنوعة", hasSugar: true },
+            { cat: "شاي", name: "أعشاب", code: "04", price: 20, desc: "نعناع، ينسون، بابونج", hasSugar: true },
+            { cat: "شاي", name: "كوكتيل أعشاب", code: "05", price: 45, desc: "توليفة أعشاب صحية ومنعشة", hasSugar: true },
+            { cat: "شاي", name: "جنجبيل قرفة", code: "06", price: 25, desc: "دافئ ومنعش", hasSugar: true },
+            { cat: "شاي", name: "شاي زردة", code: "07", price: 25, desc: "على الطريقة البدوية", hasSugar: true },
+            { cat: "شاي", name: "هوت سيدر", code: "08", price: 40, desc: "تفاح دافئ بالتوابل", hasSugar: false },
+
+            // إسبرسو
+            { cat: "إسبرسو", name: "إسبرسو سنجل", code: "01", price: 45, desc: "شوت مركز وقوي", hasSugar: false },
+            { cat: "إسبرسو", name: "إسبرسو دبل", code: "02", price: 55, desc: "دبل شوت إسبرسو", hasSugar: false },
+            { cat: "إسبرسو", name: "لاتيه", code: "03", price: 60, desc: "إسبرسو مع حليب مخمور", hasSugar: false },
+            { cat: "إسبرسو", name: "كابتشينو", code: "04", price: 70, desc: "رغوة حليب غنية وكثيفة", hasSugar: false },
+            { cat: "إسبرسو", name: "موكا", code: "05", price: 75, desc: "إسبرسو وشوكولاتة وحليب", hasSugar: false },
+            { cat: "إسبرسو", name: "وايت موكا", code: "06", price: 75, desc: "شوكولاتة بيضاء وإسبرسو وحليب", hasSugar: false },
+            { cat: "إسبرسو", name: "فلات وايت", code: "07", price: 70, desc: "مزيج متوازن ناعم", hasSugar: false },
+            { cat: "إسبرسو", name: "كورتو", code: "08", price: 70, desc: "إسبرسو مع قليل من الحليب", hasSugar: false },
+            { cat: "إسبرسو", name: "ميجاتو سنجل", code: "09", price: 50, desc: "إسبرسو بلمسة فوم", hasSugar: false },
+            { cat: "إسبرسو", name: "ميجاتو دبل", code: "10", price: 55, desc: "دبل إسبرسو بلمسة فوم", hasSugar: false },
+            { cat: "إسبرسو", name: "هوت أمريكانو", code: "11", price: 60, desc: "إسبرسو خفيف بالماء الساخن", hasSugar: false },
+            { cat: "إسبرسو", name: "أسبانش لاتيه", code: "12", price: 80, desc: "حليب محلى مكثف وإسبرسو", hasSugar: false },
+            { cat: "إسبرسو", name: "قهوة حبهان براد", code: "13", price: 50, desc: "براد قهوة بحبهان طازج", hasSugar: true },
+            { cat: "إسبرسو", name: "نسكافيه بلاك", code: "14", price: 40, desc: "قهوة سريعة التحضير", hasSugar: true },
+            { cat: "إسبرسو", name: "نسكافيه حليب", code: "15", price: 55, desc: "نسكافيه بالحليب الغني", hasSugar: true },
+            { cat: "إسبرسو", name: "أفوكاتو كوفي", code: "16", price: 70, desc: "آيس كريم فانيليا مع شوت إسبرسو", hasSugar: false },
+            { cat: "إسبرسو", name: "هوت ماتشا", code: "17", price: 75, desc: "ماتشا يابانية أصلية دافئة بالحليب", hasSugar: false },
+            { cat: "إسبرسو", name: "V60", code: "18", price: 95, desc: "قهوة مقطرة فاخرة", hasSugar: false },
+
+            // مشروبات ساخنة
+            { cat: "مشروبات ساخنة", name: "هوت شوكلت", code: "01", price: 55, desc: "شوكولاتة غنية ودافئة", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "هوت شوكلت مارشملو", code: "02", price: 60, desc: "مع قطع المارشملو الناعمة", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "هوت شوكلت نوتيلا", code: "03", price: 65, desc: "بشوكولاتة نوتيلا الأصلية", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "هوت وايت شوكلت", code: "04", price: 60, desc: "شوكولاتة بيضاء دافئة", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "هوت شوكلت أوريو", code: "05", price: 65, desc: "مع بسكويت الأوريو المطحون", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "سحلب مكسرات", code: "06", price: 50, desc: "سحلب ساخن مع المكسرات المشكلة", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "سحلب فواكة", code: "07", price: 60, desc: "سحلب بقطع الفواكة الطازجة", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "سحلب نوتيلا", code: "08", price: 60, desc: "سحلب بصوص النوتيلا الغني", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "سحلب لوتس", code: "09", price: 60, desc: "سحلب ببسكويت وزبدة اللوتس", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "سحلب بيستاشيو", code: "10", price: 70, desc: "سحلب بصوص الفستق الفاخر", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "شاي حليب", code: "11", price: 35, desc: "شاي أحمر بالحليب الطازج", hasSugar: true },
+            { cat: "مشروبات ساخنة", name: "كركديه ساخن", code: "12", price: 20, desc: "عناب دافئ منعش", hasSugar: true },
+            { cat: "مشروبات ساخنة", name: "برتقال قرفة", code: "13", price: 25, desc: "عصير برتقال دافئ بالقرفة", hasSugar: true },
+            { cat: "مشروبات ساخنة", name: "برتقال ليمون", code: "14", price: 25, desc: "فيتامين سي طبيعي دافئ", hasSugar: true },
+            { cat: "مشروبات ساخنة", name: "فيتامين سي", code: "15", price: 40, desc: "مشروب المناعة القوي", hasSugar: true },
+            { cat: "مشروبات ساخنة", name: "حمص شام", code: "16", price: 35, desc: "بالدقة والليمون والكمون", hasSugar: false },
+            { cat: "مشروبات ساخنة", name: "حمص اسكندراني", code: "17", price: 30, desc: "على الطريقة الاسكندرانية الأصيلة", hasSugar: false },
+
+            // أيس كوفي
+            { cat: "أيس كوفي", name: "آيس لاتيه", code: "01", price: 70, desc: "إسبرسو وحليب بارد مع الثلج", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس كابتشينو", code: "02", price: 75, desc: "كابتشينو مثلج برغوة غنية", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس فلات وايت", code: "03", price: 80, desc: "طعم قهوة قوي وناعم مثلج", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس أسبانش لاتيه", code: "04", price: 80, desc: "المفضل لدى الجميع مثلج", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس موكا", code: "05", price: 75, desc: "شوكولاتة وإسبرسو مثلج", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس وايت موكا", code: "06", price: 75, desc: "شوكولاتة بيضاء مثلجة", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس أمريكانو", code: "07", price: 70, desc: "إسبرسو بالماء المثلج", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس تي فليفور", code: "08", price: 60, desc: "شاي مثلج بنكهات الفواكه", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس ماتشا بيرك", code: "09", price: 75, desc: "ماتشا خضراء مثلجة طبيعية", hasSugar: false },
+            { cat: "أيس كوفي", name: "آيس ماتشا فليفور", code: "10", price: 85, desc: "ماتشا بنكهات الفواكه المنعشة", hasSugar: false },
+
+            // فرابية
+            { cat: "كوفي فرابية", name: "فرابية كلاسيك", code: "01", price: 75, desc: "مشروب قهوة مثلج ومضروب", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية كراميل", code: "02", price: 80, desc: "مع صوص الكراميل الساحر", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية شوكليت", code: "03", price: 80, desc: "بشوكولاتة الفرابية الغنية", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية بلو بيري", code: "04", price: 80, desc: "نكهة التوت الأزرق المنعشة", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية مكس بيري", code: "05", price: 80, desc: "مزيج التوت البري المنعش", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية فراولة", code: "06", price: 80, desc: "فراولة طازجة مثلجة", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية مانجو", code: "07", price: 80, desc: "مانجو سموذي مثلج", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية نوتيلا", code: "08", price: 80, desc: "بنكهة النوتيلا الفاخرة", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية لوتس", code: "09", price: 80, desc: "ببسكويت اللوتس المقرمش", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية بيستاشيو", code: "10", price: 90, desc: "صوص الفستق الراقي", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية باشون", code: "11", price: 80, desc: "نكهة الباشون فروت الاستوائية", hasSugar: false },
+            { cat: "كوفي فرابية", name: "فرابية كيوي", code: "12", price: 80, desc: "كيوي طازج ومثلج", hasSugar: false },
+
+            // ميلك شيك
+            { cat: "ميلك شيك", name: "فانيلا شيك", code: "01", price: 80, desc: "آيس كريم فانيليا غني", hasSugar: false },
+            { cat: "ميلك شيك", name: "شوكليت شيك", code: "02", price: 80, desc: "شوكولاتة كريمية مثلجة", hasSugar: false },
+            { cat: "ميلك شيك", name: "مانجو شيك", code: "03", price: 80, desc: "مانجو طبيعية مع آيس كريم", hasSugar: false },
+            { cat: "ميلك شيك", name: "فراولة شيك", code: "04", price: 80, desc: "فراولة طازجة مع الحليب", hasSugar: false },
+            { cat: "ميلك شيك", name: "مكس بيري شيك", code: "05", price: 85, desc: "توت مشكل كريمي", hasSugar: false },
+            { cat: "ميلك شيك", name: "بيري شيك", code: "06", price: 85, desc: "توت أزرق كريمي", hasSugar: false },
+            { cat: "ميلك شيك", name: "أوريو شيك", code: "07", price: 85, desc: "بسكويت أوريو مع آيس كريم", hasSugar: false },
+            { cat: "ميلك شيك", name: "بيستاشيو أوريو شيك", code: "08", price: 95, desc: "فستق مع أوريو فاخر", hasSugar: false },
+            { cat: "ميلك شيك", name: "كيمون كاندي شيك", code: "09", price: 85, desc: "نكهة الحلويات المميزة", hasSugar: false },
+            { cat: "ميلك شيك", name: "كوفي شيك", code: "10", price: 80, desc: "قهوة مع آيس كريم الحليب", hasSugar: false },
+            { cat: "ميلك شيك", name: "كراميل شيك", code: "11", price: 85, desc: "كراميل غني وكريمي", hasSugar: false },
+            { cat: "ميلك شيك", name: "سنيكرز شيك", code: "12", price: 85, desc: "شوكولاتة سنيكرز وكراميل", hasSugar: false },
+            { cat: "ميلك شيك", name: "تشيز كيك شيك", code: "13", price: 90, desc: "نكهة التشيز كيك الفريدة", hasSugar: false },
+            { cat: "ميلك شيك", name: "براونيز شيك", code: "14", price: 90, desc: "قطع البراونيز الغنية", hasSugar: false },
+            { cat: "ميلك شيك", name: "ريد فيلفت شيك", code: "15", price: 90, desc: "كيك ريد فيلفت كريمي", hasSugar: false },
+            { cat: "ميلك شيك", name: "سان إسبستيان شيك", code: "16", price: 90, desc: "طعم كيك سان سباستيان", hasSugar: false },
+            { cat: "ميلك شيك", name: "عم عبدو شيك", code: "17", price: 95, desc: "المشروب الملكي الخاص بالمكان", hasSugar: false },
+            { cat: "ميلك شيك", name: "باشون شيك", code: "18", price: 85, desc: "باشون فروت منعش وكريمي", hasSugar: false },
+
+            // عصير فريش
+            { cat: "عصير فريش", name: "مانجو فريش", code: "01", price: 75, desc: "مانجو طبيعية 100%", hasSugar: true },
+            { cat: "عصير فريش", name: "فراولة فريش", code: "02", price: 50, desc: "فراولة حمراء طازجة", hasSugar: true },
+            { cat: "عصير فريش", name: "جوافة فريش", code: "03", price: 50, desc: "جوافة بيضاء صافية", hasSugar: true },
+            { cat: "عصير فريش", name: "بطيخ فريش", code: "04", price: 50, desc: "منعش وبارد صيفاً", hasSugar: true },
+            { cat: "عصير فريش", name: "موز بالحليب", code: "05", price: 55, desc: "موز طازج مع الحليب الغني", hasSugar: true },
+            { cat: "عصير فريش", name: "بلح بالحليب", code: "06", price: 60, desc: "تمر طبيعي مفيد وقوي", hasSugar: true },
+            { cat: "عصير فريش", name: "رمان فريش", code: "07", price: 50, desc: "حب الرمان الطبيعي الطازج", hasSugar: true },
+            { cat: "عصير فريش", name: "كيوي فريش", code: "08", price: 75, desc: "كيوي طبيعي غني بالفيتامينات", hasSugar: true },
+            { cat: "عصير فريش", name: "أفوكادو", code: "09", price: 100, desc: "عصير الأفوكادو الملكي الفاخر", hasSugar: true },
+            { cat: "عصير فريش", name: "برتقال فريش", code: "10", price: 60, desc: "برتقال بلدي معصور طازجاً", hasSugar: true },
+            { cat: "عصير فريش", name: "ليمون فريش", code: "11", price: 35, desc: "ليمون مثلج ومرطب", hasSugar: true },
+            { cat: "عصير فريش", name: "ليمون نعناع", code: "12", price: 45, desc: "ليمون منعش مع أوراق النعناع", hasSugar: true },
+            { cat: "عصير فريش", name: "عناب فريش", code: "13", price: 30, desc: "مشروب العناب البارد الاصلي", hasSugar: true },
+            { cat: "عصير فريش", name: "أناناس فريش", code: "14", price: 50, desc: "عصير أناناس استوائي طبيعي", hasSugar: true },
+
+            // موكتيل
+            { cat: "موكتيل", name: "أفريكانو", code: "01", price: 100, desc: "صودا + كيوي + مانجو", hasSugar: false },
+            { cat: "موكتيل", name: "موكتيل بانا", code: "02", price: 100, desc: "صودا + أناناس + موز", hasSugar: false },
+            { cat: "موكتيل", name: "موكتيل بلو ريد", code: "03", price: 100, desc: "صودا + بلو كار سوا + فراولة", hasSugar: false },
+            { cat: "موكتيل", name: "موكتيل بيري", code: "04", price: 100, desc: "صودا + توت فريش + بلو بيري", hasSugar: false },
+
+            // كوكتيل
+            { cat: "كوكتيت", name: "هورس", code: "01", price: 120, desc: "عسل + مكسرات + مانجو + أفوكادو", hasSugar: false },
+            { cat: "كوكتيت", name: "كامنجا", code: "02", price: 90, desc: "كيوي + مانجو", hasSugar: false },
+            { cat: "كوكتيت", name: "رو زانا بانانا", code: "03", price: 110, desc: "حليب + جوز هند + آيس كريم + موز + فراولة", hasSugar: false },
+            { cat: "كوكتيت", name: "فلوريدا", code: "04", price: 90, desc: "جوافة + فراولة + مانجو", hasSugar: false },
+            { cat: "كوكتيت", name: "بيناكولادا", code: "05", price: 90, desc: "لبن جوز هند + أناناس", hasSugar: false },
+            { cat: "كوكتيت", name: "بيري جانجل", code: "06", price: 90, desc: "بلو بيري + موز", hasSugar: false },
+            { cat: "كوكتيت", name: "بانانا باشون", code: "07", price: 100, desc: "آيس كريم + باشون فروت + موز", hasSugar: false },
+            { cat: "كوكتيت", name: "ميكس فيستيفال", code: "08", price: 120, desc: "ميكس توبينج + آيس كريم مانجو/فراولة/شوكولاتة/فانيليا + فواكة فريش", hasSugar: false },
+
+            // موخيتو
+            { cat: "موخيتو", name: "موخيتو كلاسيك", code: "01", price: 70, desc: "نعناع، ليمون وصودا منعشة", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو سكوتش مينت", code: "02", price: 70, desc: "نعناع سكوتش بارد", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو صن شاين", code: "03", price: 75, desc: "مزيج الحمضيات المشرق", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو بيري", code: "04", price: 80, desc: "نكهة التوت المنعشة", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو ميكس بيري", code: "05", price: 80, desc: "توت مشكل مع صودا", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو فراولة", code: "06", price: 75, desc: "فراولة طازجة وصودا", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو باشون فروت", code: "07", price: 80, desc: "باشون فروت استوائي", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو مانجو", code: "08", price: 75, desc: "لمسة مانجو مع صودا", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو بلو أسكاي", code: "09", price: 75, desc: "لون أزرق ساحر ومنعش", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو جرين أبل", code: "10", price: 75, desc: "تفاح أخضر لاذع ومنعش", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو كيوي", code: "11", price: 80, desc: "كيوي طازج وصودا", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو خوخ", code: "12", price: 75, desc: "خوخ ناعم ومنعش", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو فراولة بلو", code: "13", price: 85, desc: "مزيج الفراولة والأزرق", hasSugar: false },
+            { cat: "موخيتو", name: "موخيتو ريدبول", code: "14", price: 110, desc: "ريدبول مع النعناع والليمون", hasSugar: false },
+
+            // زبادو
+            { cat: "زبادو", name: "زبادي كلاسيك", code: "01", price: 60, desc: "زبادي طبيعي طازج", hasSugar: true },
+            { cat: "زبادو", name: "زبادي عسل", code: "02", price: 65, desc: "زبادي بالعسل النحل الطبيعي", hasSugar: false },
+            { cat: "زبادو", name: "زبادي خوخ", code: "03", price: 70, desc: "زبادي بنكهة الخوخ اللذيذة", hasSugar: false },
+            { cat: "زبادو", name: "زبادي بلوبيري", code: "04", price: 75, desc: "زبادي بالتوت الأزرق", hasSugar: false },
+            { cat: "زبادو", name: "زبادي مانجو", code: "05", price: 75, desc: "زبادي بالمانجو الطبيعية", hasSugar: false },
+            { cat: "زبادو", name: "زبادي باشون", code: "06", price: 75, desc: "زبادي بباشون فروت", hasSugar: false },
+            { cat: "زبادو", name: "زبادي ميكس بيري", code: "07", price: 75, desc: "زبادي بتوت مشكل", hasSugar: false },
+            { cat: "زبادو", name: "زبادي عم عبدو", code: "08", price: 90, desc: "الوصفة الخاصة المميزة للزبادي", hasSugar: false },
+
+            // سموزي
+            { cat: "سموزي", name: "سموزي مانجو", code: "01", price: 70, desc: "سموزي مانجو مجروش وبارد", hasSugar: false },
+            { cat: "سموزي", name: "سموزي فراولة", code: "02", price: 70, desc: "سموزي فراولة منعش", hasSugar: false },
+            { cat: "سموزي", name: "سموزي باشون", code: "03", price: 75, desc: "سموزي باشون فروت", hasSugar: false },
+            { cat: "سموزي", name: "سموزي خوخ", code: "04", price: 70, desc: "سموزي خوخ طبيعي", hasSugar: false },
+            { cat: "سموزي", name: "سموزي بيري", code: "05", price: 75, desc: "سموزي توت أزرق", hasSugar: false },
+            { cat: "سموزي", name: "سموزي ميكس بيري", code: "06", price: 75, desc: "سموزي توت مشكل", hasSugar: false },
+            { cat: "سموزي", name: "سموزي كيوي", code: "07", price: 75, desc: "سموزي كيوي بارد", hasSugar: false },
+            { cat: "سموزي", name: "سموزي بطيخ", code: "08", price: 75, desc: "سموزي بطيخ منعش للصيف", hasSugar: false },
+            { cat: "سموزي", name: "سموزي جرين أبل", code: "09", price: 70, desc: "سموزي تفاح أخضر", hasSugar: false },
+            { cat: "سموزي", name: "سموزي كاندي", code: "10", price: 80, desc: "نكهة كاندي حلوة ومميزة", hasSugar: false },
+
+            // سوفت درينك
+            { cat: "سوفت درينك", name: "مياه صغيرة", code: "01", price: 10, desc: "مياه معدنية نقية", hasSugar: false },
+            { cat: "سوفت درينك", name: "بيبسي", code: "02", price: 35, desc: "مشروب غازي بارد", hasSugar: false },
+            { cat: "سوفت درينك", name: "سفن أب", code: "03", price: 35, desc: "مشروب ليمون غازي", hasSugar: false },
+            { cat: "سوفت درينك", name: "ميرندا برتقال", code: "04", price: 35, desc: "نكهة البرتقال المنعشة", hasSugar: false },
+            { cat: "سوفت درينك", name: "ميرندا تفاح", code: "05", price: 35, desc: "نكهة التفاح الغازية", hasSugar: false },
+            { cat: "سوفت درينك", name: "فيروز", code: "06", price: 35, desc: "شعير بالفرولة أو البرابيكان", hasSugar: false },
+            { cat: "سوفت درينك", name: "شويبس", code: "07", price: 35, desc: "شويبس رمان أو برتقال", hasSugar: false },
+            { cat: "سوفت درينك", name: "مونت ديو", code: "08", price: 35, desc: "مشروب الطاقة المنعش", hasSugar: false },
+            { cat: "سوفت درينك", name: "تويست", code: "09", price: 35, desc: "مشروب غازي مميز", hasSugar: false },
+            { cat: "سوفت درينك", name: "فيوري", code: "10", price: 35, desc: "مشروب غازي بارد", hasSugar: false },
+            { cat: "سوفت درينك", name: "ريدبول", code: "11", price: 80, desc: "مشروب الطاقة الأصلي", hasSugar: false },
+
+            // ديزرت وحلويات
+            { cat: "ديزرت", name: "مولتن كيك", code: "01", price: 90, desc: "كيك شوكولاتة دافئ بصوص الشوكولاتة الساخن", hasSugar: false },
+            { cat: "ديزرت", name: "تشيز كيك", code: "02", price: 80, desc: "تشيز كيك ناعم بصوص التوت أو الفراولة", hasSugar: false },
+            { cat: "ديزرت", name: "براونيز", code: "03", price: 70, desc: "كيك شوكولاتة غني ومقرمش من الخارج", hasSugar: false },
+            { cat: "ديزرت", name: "ريد فيلفت", code: "04", price: 75, desc: "كيك أحمر مخملي بطبقة كريمة فاخرة", hasSugar: false },
+            { cat: "ديزرت", name: "شوكليت فادج", code: "05", price: 75, desc: "كيك شوكولاتة فادج دسم وشهي", hasSugar: false },
+            { cat: "ديزرت", name: "سان إسبستيان", code: "06", price: 110, desc: "كيك الجبن المحروق الإسباني الشهير", hasSugar: false },
+            { cat: "ديزرت", name: "تيراميسو", code: "07", price: 70, desc: "حلوى إيطالية كلاسيكية بالقهوة", hasSugar: false },
+            { cat: "ديزرت", name: "وافل نوتيلا / لوتس", code: "08", price: 60, desc: "وافل طازج ومقرمش بصوص نوتيلا أو لوتس", hasSugar: false },
+            { cat: "ديزرت", name: "وافل بيستاشيو", code: "09", price: 70, desc: "وافل بصوص الفستق الفاخر", hasSugar: false },
+            { cat: "ديزرت", name: "وافل فيستيفال", code: "10", price: 90, desc: "وافل مشكل فخم بجميع الصوصات والفواكة", hasSugar: false },
+            { cat: "ديزرت", name: "ميني بان كيك نوتيلا / لوتس / وايت شوكلت", code: "11", price: 60, desc: "بان كيك صغير هش وساخن", hasSugar: false },
+            { cat: "ديزرت", name: "ميني بان كيك بيستاشيو", code: "12", price: 70, desc: "بان كيك بصوص الفستق", hasSugar: false },
+            { cat: "ديزرت", name: "ميني بان كيك فيستيفال", code: "13", price: 90, desc: "تشكيلة بان كيك ميني ملكية", hasSugar: false },
+            { cat: "ديزرت", name: "كرواسون سادة", code: "14", price: 55, desc: "كرواسون فرنسي طازج وهش", hasSugar: false },
+            { cat: "ديزرت", name: "كرواسون نوتيلا / لوتس", code: "15", price: 70, desc: "محشو بالشوكولاتة أو اللوتس", hasSugar: false },
+            { cat: "ديزرت", name: "كرواسون بيستاشيو", code: "16", price: 80, desc: "محشو ب cream الفستق", hasSugar: false },
+            { cat: "ديزرت", name: "كرواسون أيس كريم", code: "17", price: 90, desc: "كرواسون دافئ مع بولة أيس كريم", hasSugar: false },
+            { cat: "ديزرت", name: "أم علي مكسرات", code: "18", price: 70, desc: "أم علي ساخنة بالحليب والمكسرات", hasSugar: false },
+            { cat: "ديزرت", name: "أم علي نوتيلا / لوتس", code: "19", price: 80, desc: "أم علي بصوص الشوكولاتة أو اللوتس", hasSugar: false },
+            { cat: "ديزرت", name: "أم علي فواكة", code: "20", price: 80, desc: "أم علي بقطع الفواكة الطازجة", hasSugar: false },
+            { cat: "ديزرت", name: "بلبيلة مكسرات", code: "21", price: 70, desc: "بليلة ساخنة بالحليب والمكسرات الغنية", hasSugar: false },
+
+            // سندوتشات وباستا
+            { cat: "سندوتش", name: "فرايد أتشيكن سندوتش", code: "01", price: 95, desc: "دجاج مقرمش مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "كوردن بلو سندوتش", code: "02", price: 130, desc: "دجاج محشو رومي ومدخن وجبن مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "أتشيكن أتشيز مشروم", code: "03", price: 100, desc: "دجاج بصوص المشروم والجبن مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "جريلد أتشيكن ميلانو", code: "04", price: 100, desc: "دجاج مشوي على الطريقة الإيطالية مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "هوت دوج سندوتش", code: "05", price: 85, desc: "هوت دوج صوص خاص مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "أتشيكن لافا سندوتش", code: "06", price: 95, desc: "دجاج بصوص الجبن السائح مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "بافلو أتشيكن بانيه", code: "07", price: 95, desc: "دجاج بصوص البافلو الحار مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "سجق بولوني", code: "08", price: 90, desc: "سجق شرقي بخلطة بولونيز مع بطاطس وكولوسلو", hasSugar: false },
+            { cat: "سندوتش", name: "ماك & تشيز باستا", code: "09", price: 120, desc: "مكرونة بالجبن الغني والمضاعف", hasSugar: false },
+            { cat: "سندوتش", name: "سجق أربياتا باستا", code: "10", price: 110, desc: "مكرونة بصوص الطماطم الحار والسجق", hasSugar: false },
+            { cat: "سندوتش", name: "فرايد باستا", code: "11", price: 115, desc: "مكرونة مقرمشة بخلصة الشيف الخاصة", hasSugar: false },
+            { cat: "سندوتش", name: "ألفريدو باستا", code: "12", price: 110, desc: "مكرونة بصوص وايت صوص والدجاج والمشروم", hasSugar: false },
+            { cat: "سندوتش", name: "نجرسكو باستا", code: "13", price: 120, desc: "مكرونة دجاج بالبشاميل والجبن المتاحة", hasSugar: false },
+            { cat: "سندوتش", name: "جريلد باستا", code: "14", price: 110, desc: "مكرونة دجاج مشوي بصوص مميز", hasSugar: false },
+            { cat: "سندوتش", name: "كرواسون سموكد تركي مدخن", code: "15", price: 85, desc: "كرواسون بحشو تركي مدخن وجبن", hasSugar: false },
+            { cat: "سندوتش", name: "كرواسون روست بي ف مدخن", code: "16", price: 90, desc: "كرواسون بروست بيف مدخن وجبن فاخر", hasSugar: false },
+            { cat: "سندوتش", name: "كرواسون ميكس جبن", code: "17", price: 85, desc: "كرواسون محشو بتشكيلة أجبان غنية", hasSugar: false }
+        ];
+
+        let cart = [];
+
+        const menuContainer = document.getElementById('menuContainer');
+        const searchInput = document.getElementById('searchInput');
+        const categoriesNav = document.getElementById('categoriesNav');
+        const cartFloat = document.getElementById('cartFloat');
+        const floatCartCount = document.getElementById('floatCartCount');
+        const floatCartTotal = document.getElementById('floatCartTotal');
+        const headerCartCount = document.getElementById('headerCartCount');
+        const cartModal = document.getElementById('cartModal');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const modalTotal = document.getElementById('modalTotal');
+        const themeToggle = document.getElementById('themeToggle');
+
+        let isDarkMode = false;
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            document.body.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+            themeToggle.innerHTML = isDarkMode ? '<i class="fa-solid fa-sun"></i> وضع النهار' : '<i class="fa-solid fa-moon"></i> وضع الليل';
+        });
+
+        function renderMenu(itemsToRender) {
+            menuContainer.innerHTML = '';
+            
+            if (itemsToRender.length === 0) {
+                menuContainer.innerHTML = '<div style="text-align: center; grid-column: 1/-1; padding: 3rem; font-size: 1.2rem; color: #888;">عذراً، لم نجد نتائج مطابقة لبحثك.</div>';
+                return;
+            }
+
+            const categories = [...new Set(itemsToRender.map(item => item.cat))];
+
+            categories.forEach(cat => {
+                const catItems = itemsToRender.filter(item => item.cat === cat);
+                
+                const sectionTitle = document.createElement('div');
+                sectionTitle.className = 'section-title';
+                sectionTitle.innerHTML = `<i class="fa-solid fa-utensils"></i> ${cat}`;
+                menuContainer.appendChild(sectionTitle);
+
+                const grid = document.createElement('div');
+                grid.className = 'menu-grid';
+
+                catItems.forEach((item, idx) => {
+                    const uniqueId = `${item.cat}-${item.code}-${idx}`;
+                    const card = document.createElement('div');
+                    card.className = 'menu-card';
+                    
+                    let sugarHtml = '';
+                    if (item.hasSugar) {
+                        sugarHtml = `
+                            <div class="options-box">
+                                <label for="sugar-${uniqueId}">مستوى السكر:</label>
+                                <select id="sugar-${uniqueId}">
+                                    <option value="مظبوط">مظبوط (الافتراضي)</option>
+                                    <option value="سادة / بدون سكر">سادة (بدون سكر)</option>
+                                    <option value="عالسريع / خفيف">عالسريع (قليل السكر)</option>
+                                    <option value="زيادة">زيادة</option>
+                                </select>
+                            </div>
+                        `;
+                    }
+
+                    sugarHtml += `
+                        <div class="options-box">
+                            <label for="note-${uniqueId}">ملاحظات خاصة:</label>
+                            <input type="text" id="note-${uniqueId}" placeholder="مثال: بدون لبن، زيادة صوص...">
+                        </div>
+                    `;
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="item-header">
+                                <span class="item-name">${item.name}</span>
+                                <span class="item-code">#${item.code}</span>
+                            </div>
+                            <div class="item-desc">${item.desc}</div>
+                            ${sugarHtml}
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-price">${item.price} <span>جـ</span></div>
+                            <button class="btn-order" onclick="addToCart('${item.name}', ${item.price}, '${uniqueId}')">
+                                <i class="fa-solid fa-plus"></i> أطلب
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                menuContainer.appendChild(grid);
+            });
+        }
+
+        const catButtons = document.querySelectorAll('.cat-btn');
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const cat = btn.getAttribute('data-cat');
+                if (cat === 'all') {
+                    renderMenu(menuData);
+                } else {
+                    const filtered = menuData.filter(item => item.cat === cat);
+                    renderMenu(filtered);
+                }
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = menuData.filter(item => 
+                item.name.toLowerCase().includes(query) || 
+                item.desc.toLowerCase().includes(query) ||
+                item.cat.toLowerCase().includes(query)
+            );
+            renderMenu(filtered);
+            
+            catButtons.forEach(b => b.classList.remove('active'));
+            document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
+        });
+
+        function addToCart(name, price, uniqueId) {
+            let sugarVal = '';
+            let noteVal = '';
+
+            const sugarEl = document.getElementById(`sugar-${uniqueId}`);
+            if (sugarEl) {
+                sugarVal = sugarEl.value;
+            }
+
+            const noteEl = document.getElementById(`note-${uniqueId}`);
+            if (noteEl) {
+                noteVal = noteEl.value.trim();
+            }
+
+            let cartKey = name + '-' + sugarVal + '-' + noteVal;
+
+            const existing = cart.find(item => item.cartKey === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    cartKey,
+                    name,
+                    price,
+                    sugar: sugarVal,
+                    note: noteVal,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`تم إضافة "${name}" إلى السلة 🛒`);
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            headerCartCount.textContent = totalCount;
+            floatCartCount.textContent = totalCount;
+            floatCartTotal.textContent = totalPrice + ' جـ';
+
+            if (totalCount > 0) {
+                cartFloat.classList.add('show');
+            } else {
+                cartFloat.classList.remove('show');
+            }
+        }
+
+        function openCartModal() {
+            cartItemsList.innerHTML = '';
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<p style="text-align: center; color: #888; padding: 2rem;">السلة فارغة حالياً</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    totalPrice += item.price * item.qty;
+                    let detailsText = '';
+                    if (item.sugar) detailsText += `سكر: ${item.sugar} `;
+                    if (item.note) detailsText += `| ملاحظة: ${item.note}`;
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item-row';
+                    row.innerHTML = `
+                        <div>
+                            <div style="font-weight: 700;">${item.name}</div>
+                            <div style="font-size: 0.8rem; color: var(--accent);">${detailsText}</div>
+                            <div style="font-size: 0.85rem; color: #888;">${item.price} جـ × ${item.qty}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.8rem;">
+                            <span style="font-weight: 800; color: var(--accent);">${item.price * item.qty} جـ</span>
+                            <button onclick="removeFromCart(${index})" style="background: #ff4d4d; color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-trash" style="font-size: 0.7rem;"></i></button>
+                        </div>
+                    `;
+                    cartItemsList.appendChild(row);
+                });
+            }
+
+            modalTotal.textContent = totalPrice + ' جـ';
+            cartModal.classList.add('active');
+        }
+
+        function closeCartModal() {
+            cartModal.classList.remove('active');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            openCartModal();
+        }
+
+        function submitOrderToWaiter() {
+            if (cart.length === 0) return;
+
+            let customerName = document.getElementById('customerName').value.trim();
+            let customerAddress = document.getElementById('customerAddress').value.trim();
+
+            if (!customerAddress) {
+                alert('الرجاء كتابة رقم الطاولة أو العنوان!');
+                document.getElementById('customerAddress').focus();
+                return;
+            }
+
+            let totalPrice = 0;
+            let itemsList = [];
+
+            cart.forEach((item) => {
+                totalPrice += item.price * item.qty;
+                itemsList.push({
+                    name: item.name,
+                    price: item.price,
+                    qty: item.qty,
+                    sugar: item.sugar || '',
+                    note: item.note || ''
+                });
+            });
+
+            let newOrder = {
+                customerName: customerName || 'زبون كافيه',
+                customerAddress: customerAddress,
+                items: itemsList,
+                total: totalPrice,
+                time: new Date().toLocaleTimeString('ar-EG'),
+                completed: false
+            };
+
+            if (!db) {
+                alert('لم يتم ربط Firebase بعد. راجع إعدادات firebaseConfig.');
+                return;
+            }
+
+            newOrder.createdAt = firebase.database.ServerValue.TIMESTAMP;
+            const btn = document.querySelector('.btn-confirm-order');
+            if (btn) btn.disabled = true;
+
+            db.ref('orders').push(newOrder)
+                .then(() => {
+                    cart = [];
+                    updateCartUI();
+                    closeCartModal();
+                    document.getElementById('customerName').value = '';
+                    document.getElementById('customerAddress').value = '';
+                    showToast('✅ تم إرسال الطلب إلى شاشة الويتر بنجاح!');
+                })
+                .catch(() => {
+                    alert('تعذر إرسال الطلب، تأكد من الإنترنت وحاول مرة أخرى.');
+                })
+                .finally(() => {
+                    if (btn) btn.disabled = false;
+                });
+        }
+
+        function showToast(text) {
+            const toast = document.createElement('div');
+            toast.textContent = text;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 50%;
+                transform: translateX(50%);
+                background: var(--darker);
+                color: white;
+                padding: 0.8rem 1.5rem;
+                border-radius: 30px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 3000;
+                font-weight: 700;
+                font-size: 0.95rem;
+                border: 1px solid var(--primary);
+                animation: fadeInOut 2.5s ease forwards;
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        renderMenu(menuData);
+    </script>
+</body>
+</html>
